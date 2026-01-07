@@ -1,0 +1,28 @@
+@import './base.css';
+
+html,
+body,
+#app {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.page_wrapper {
+    height: 100%;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-items: center;
+    align-content: center;
+    gap: 24px;
+    padding: 24px;
+}
+
+header {
+    width: 100%;
+    margin: 0 auto;
+}
+

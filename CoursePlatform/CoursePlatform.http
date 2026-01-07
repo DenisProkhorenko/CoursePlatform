@@ -1,0 +1,6 @@
+@CoursePlatform_HostAddress = http://localhost:5221
+
+GET {{CoursePlatform_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

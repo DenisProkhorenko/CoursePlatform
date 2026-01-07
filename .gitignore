@@ -1,0 +1,114 @@
+# =========================
+# .NET / ASP.NET Core
+# =========================
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# NuGet packages
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+
+# Visual Studio cache/options
+.vs/
+.vscode/
+.idea/
+*.swp
+*~
+
+obj
+
+# Rider
+.idea/
+
+# VS Code
+.vscode/
+
+# Mac
+.DS_Store
+
+# Entity Framework Migrations (if you don't want to track them - optional)
+**/Migrations/*Snapshot.cs
+
+# Secrets and local config (never commit these)
+appsettings.Development.json
+appsettings.json
+secrets.json
+
+# =========================
+# Vue / Vite Frontend (in front/ directory)
+# =========================
+
+# Node modules
+front/node_modules/
+
+# Build output
+front/dist/
+front/.vite/
+
+# Local environment files
+front/.env
+front/.env.local
+front/.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor directories (already covered above, but reinforced)
+/.vscode/
+/.idea/
+
+# Optional: Cache files
+front/.npm/
+front/.eslintcache
+front/.stylelintcache
+
+# =========================
+# General
+# =========================
+
+# Thumbnails
+._*
+
+# Files that might appear on macOS
+.Spotlight-V100
+.Trashes
+
+# Windows image previews
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Temporary files
+~$*
+*.tmp
