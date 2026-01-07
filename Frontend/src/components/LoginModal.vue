@@ -34,8 +34,8 @@ const password = ref('')
 const emailErr = ref(false)
 const roleErr = ref(false)
 const passwordErr = ref(false)
+
 async function loginUser(){
-  console.log(email.value, role.value, password.value)
   emailErr.value = !isValidEmail(email.value);
   roleErr.value = role.value.length === 0;
   passwordErr.value = !isValidPassword(password.value);

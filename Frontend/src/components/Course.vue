@@ -9,7 +9,11 @@ const props = defineProps({
   course: {
     type: Object,
     required: true
-  }
+  },
+  showAdd : {
+    type : Boolean,
+    required: true
+  },
 })
 const showModal = ref(false)
 
@@ -50,13 +54,13 @@ async function ShowPopup() {
       <p>{{course.description}}</p>
     <div class="hoursButtons">
       <h2>{{course.numberOfHours}}</h2>
-      <button type="submit" @click="ShowPopup()">Add</button>
+      <button type="submit" v-if="props.showAdd" @click="ShowPopup()">Add</button>
       <button @click="openCourse()">Explore</button>
     </div>
   </div>
 
   <Teleport to="body">
-      <DetailedCourseModal :show="showModal"  :course-id="courseId" @close="showModal = false">
+      <DetailedCourseModal :show="showModal"  :course-id="courseId" :show-add="false" @close="showModal = false">
       </DetailedCourseModal>
   </Teleport>
 
@@ -66,6 +70,7 @@ async function ShowPopup() {
   .course{
     color: #111111;
     flex: 0 1 250px;
+    height: 100%;
     border: 1px solid #ddd;
     padding: 16px;
     border-radius: 8px;

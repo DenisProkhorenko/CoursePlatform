@@ -8,6 +8,9 @@ const props = defineProps({
   courseId: {
     type :String,
     required: true,
+  },showAdd : {
+    type : Boolean,
+    required: true
   }
 })
 
@@ -83,7 +86,7 @@ watch(
         </div>
 
         <div class="modal-footer">
-            <button type="submit" @click="ShowPopup()">Add</button>
+            <button type="submit" v-if="showAdd" @click="ShowPopup()">Add</button>
             <button
                 class="modal-default-button"
                 @click="$emit('close')"

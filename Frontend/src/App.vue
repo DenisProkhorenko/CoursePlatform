@@ -5,8 +5,11 @@ import  axios  from 'axios'
 import { ref, onMounted , computed} from 'vue'
 import CourseList from "@/components/CourseList.vue";
 import RegLogin from "@/components/RegLogin.vue";
-import {isLogedIn, syncAuth} from "@/auth.js";
+import {isLogedIn, syncAuth, userData} from "@/auth.js";
 import {port} from "@/config.js";
+import DetailedCourseModal from "@/components/DetailedCoursModal.vue";
+import StudentCoursesModal from "@/components/StudentCoursesModal.vue";
+import AuthorCoursesModal from "@/components/AuthorCoursesModal.vue";
 
 
 const courses = ref([])
@@ -27,9 +30,20 @@ async function fetchCourses() {
   }
 }
 
-const showModal = ref(false)
+const showStudentModal = ref(false)
+const showAuthorModal = ref(false)
+syncAuth()
+
 function seePassingCourses() {
-  showModal.value = true
+  console.log(userData.value.role)
+  if(userData.value?.role == 'student') {
+    console.log(1)
+    showStudentModal.value = true
+  }else if(userData.value?.role == 'author') {
+    console.log(2)
+    showAuthorModal.value = true
+  }
+
 }
 
 onMounted(async () => {
@@ -37,7 +51,9 @@ onMounted(async () => {
   console.log(response)
   courses.value = response.data
   console.log(courses.value)
+  syncAuth()
 })
+
 
 function logOut() {
   localStorage.removeItem('authToken');
@@ -92,7 +108,7 @@ function search(){
       <main>
         <div class="main-wrapper">
           <div class="main-content">
-            <CourseList :courses="courses" />
+            <CourseList :courses="courses" :show-add="true" />
           </div>
         </div>
       </main>
@@ -104,6 +120,15 @@ function search(){
     </div>
   </body>
   </html>
+
+  <Teleport to="body">
+    <StudentCoursesModal :show="showStudentModal" :course-id="courseId" @close="showStudentModal = false">
+    </StudentCoursesModal>
+  </Teleport>
+  <Teleport to="body">
+    <AuthorCoursesModal :show="showAuthorModal" :course-id="courseId" @close="showAuthorModal = false">
+    </AuthorCoursesModal>
+  </Teleport>
 </template>
 
 <style scoped>

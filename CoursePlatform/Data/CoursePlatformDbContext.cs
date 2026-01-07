@@ -18,11 +18,10 @@ public class CoursePlatformDbContext(DbContextOptions<CoursePlatformDbContext> o
             modelBuilder.Entity<Enrollment>()
                 .HasKey(p => new { p.StudentId, p.CourseId });
             
-            modelBuilder.Entity<Course>()
-                .HasOne(c => c.Author)
-                .WithMany(p => p.CreatedCourses)
-                .HasForeignKey(c => c.AuthorId).
-                OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Person>()
+                .HasMany(p => p.CreatedCourses)
+                .WithOne(c => c.Author)
+                .HasForeignKey(c => c.AuthorId);
             
             modelBuilder.Entity<Enrollment>()
                 .HasOne(e => e.Student)

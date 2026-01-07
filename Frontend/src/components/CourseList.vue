@@ -6,11 +6,14 @@ const props = defineProps({
   courses: {
     type: Array,
     required: true
+  },showAdd : {
+    type : Boolean,
+    required: true
   }
 })
 
 const currentPage = ref(1)
-const pageSize = 4
+const pageSize = 3
 
 const totalPages = computed(() =>
     Math.ceil(props.courses.length / pageSize)
@@ -30,7 +33,7 @@ const paginatedCourses = computed(() => {
         v-for="course in paginatedCourses"
         :key="course.id"
         :course="course"
-    />
+        :show-add="props.showAdd" />
   </div>
   <div class="pagination">
     <button
@@ -61,7 +64,7 @@ const paginatedCourses = computed(() => {
   background-color: white;
   display: flex;
   flex-wrap: wrap;
-
+  justify-content: center;
   gap: 16px;
   padding: 5px;
 }
@@ -70,6 +73,7 @@ const paginatedCourses = computed(() => {
   color: #111111;
   font-weight: 700;
   padding: 10px;
+  text-align: center;
 }
 
 .pagination {
@@ -87,7 +91,8 @@ const paginatedCourses = computed(() => {
 }
 
 .pagination > button{
-  width: 40%;
+  width: 40px;
+  height: 40px;
   background: white;
 
   border-radius: 5px;
